@@ -81,7 +81,11 @@ yourself.
          mods.txt
    ```
 
-4. Start the game once and close it. If UE4SS is in place it creates
+4. Open `ue4ss\UE4SS-settings.ini` in a text editor and set `HookInitGameState = 0`. With the
+   default `1` the game dies on startup with an access violation at
+   `Atlas-Win64-Shipping.exe+0x29E93F2`, before the menu appears. `AtlasCoop-<version>-with-UE4SS.zip`
+   from [Releases](../../releases/latest) already ships this value.
+5. Start the game once and close it. If UE4SS is in place it creates
    `Atlas\Binaries\Win64\ue4ss\UE4SS.log`.
 
 #### 2. The mod
@@ -124,6 +128,7 @@ completely, delete `dwmapi.dll`, `UE4SS.dll` and the `ue4ss` folder.
 | No split screen | The row says «отключена»: press it once. |
 | Only one character moves | Both pads connected before launch; if not, relaunch the game. |
 | Players control the wrong characters | The game handed the pads out in the other order: relaunch (see Known issues). |
+| The game crashes right after launch, `EXCEPTION_ACCESS_VIOLATION` at `Atlas-Win64-Shipping.exe+0x29E93F2` | `HookInitGameState` is still `1` in `ue4ss\UE4SS-settings.ini`: set it to `0` (step 4 of the manual install). The with-UE4SS archive already has it. |
 | The game does not start at all | Delete `dwmapi.dll` and the `ue4ss` folder to check the game alone; make sure no other mod loader is installed. |
 
 ## How it works (short version)
@@ -211,6 +216,8 @@ If you like the mod and want to say thanks:
    не `zDEV`). Стабильная 3.0.1 не подходит.
 2. Скопируйте из архива `dwmapi.dll`, `UE4SS.dll` и папку `ue4ss` в
    `<игра>\Atlas\Binaries\Win64\` — туда, где лежит `Atlas-Win64-Shipping.exe`.
+   В `ue4ss\UE4SS-settings.ini` поставьте `HookInitGameState = 0`: с `1` игра падает при
+   запуске (в архиве `with-UE4SS` это уже выставлено).
 3. Запустите игру один раз и закройте: если появился `ue4ss\UE4SS.log`, загрузчик встал.
 4. Скачайте `AtlasCoop-<версия>-mod-only.zip` из [релизов](../../releases/latest) и скопируйте
    папку `AtlasCoop` в `<игра>\Atlas\Binaries\Win64\ue4ss\Mods\`.

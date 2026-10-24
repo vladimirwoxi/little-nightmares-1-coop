@@ -98,6 +98,17 @@ jobs:
             [System.IO.File]::WriteAllText($modsTxt, $text, (New-Object System.Text.UTF8Encoding($false)))
           }
 
+          # this UE4SS build crashes the game on startup when it hooks InitGameState: the detour
+          # hands the engine a bogus pointer and it dies with an access violation at
+          # Atlas-Win64-Shipping.exe+0x29E93F2, before the menu. This one hook off is enough.
+          $settings = Join-Path $staging 'ue4ss/UE4SS-settings.ini'
+          $ini = [System.IO.File]::ReadAllText($settings)
+          if ($ini -notmatch '(?m)^[ \t]*HookInitGameState[ \t]*=') {
+            throw 'UE4SS-settings.ini has no HookInitGameState line to patch'
+          }
+          $ini = [regex]::Replace($ini, '(?m)^[ \t]*HookInitGameState[ \t]*=[^\r\n]*', 'HookInitGameState = 0')
+          [System.IO.File]::WriteAllText($settings, $ini, (New-Object System.Text.UTF8Encoding($false)))
+
           # the mod's own license next to dwmapi.dll
           Copy-Item -Path 'LICENSE' -Destination (Join-Path $staging 'LICENSE')
 

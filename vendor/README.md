@@ -30,3 +30,9 @@ Get-FileHash vendor/UE4SS_v3.0.1-1181-g83330635.zip -Algorithm SHA256
 
 Archive layout, which the release build relies on: `dwmapi.dll` and the `ue4ss\` folder
 (`UE4SS.dll`, `UE4SS-settings.ini`, `Mods\`, `UE4SS_SDK_Backends\`, `LICENSE`) at the root.
+
+The release build also rewrites one line of `ue4ss/UE4SS-settings.ini`: `HookInitGameState`
+goes from `1` to `0`. With that hook on, this UE4SS build kills the game at startup —
+`EXCEPTION_ACCESS_VIOLATION` at `Atlas-Win64-Shipping.exe+0x29E93F2`, before the menu — with or
+without any mod loaded, so the fix is applied in staging, not in the zip
+(`.github/workflows/release.yml`).
