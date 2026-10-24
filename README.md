@@ -6,6 +6,11 @@ screen, two gamepads, no networking involved.
 > Status: playable prototype. The main story path has been played with two players; see
 > [Known issues](#known-issues) before you start.
 
+**[Download the latest release](../../releases/latest).** `AtlasCoop-<version>-with-UE4SS.zip`
+carries UE4SS and the mod in one archive, co-op already switched on: unpack it, start the
+game. It bundles the UE4SS experimental build, which is MIT licensed and not part of this
+project — thanks to the [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) team for it.
+
 ## What it does
 
 - Adds a second local player at the main menu and keeps both players through level loads.
@@ -33,7 +38,24 @@ screen, two gamepads, no networking involved.
 
 Two things get installed: **UE4SS** (the Lua mod loader) and **the mod** itself.
 
-### 1. UE4SS
+### Quick install
+
+1. Download `AtlasCoop-<version>-with-UE4SS.zip` from [Releases](../../releases/latest).
+2. Unpack it into `<game>\Atlas\Binaries\Win64\` — the folder that holds
+   `Atlas-Win64-Shipping.exe`. Everything is already in place inside the archive: `dwmapi.dll`
+   and `ue4ss\` at its root, the mod in `ue4ss\Mods\AtlasCoop\`.
+3. Start the game. `AtlasCoop : 1` is already in `ue4ss\Mods\mods.txt`, so co-op is on and the
+   menu row described below is there.
+
+Only the mod is needed (UE4SS is installed already)? Take
+`AtlasCoop-<version>-mod-only.zip` instead — it is just the `AtlasCoop` folder.
+
+### Advanced / manual install
+
+The same two parts, installed by hand — for a different UE4SS build, or to place the files
+yourself.
+
+#### 1. UE4SS
 
 1. Download the **experimental** build of UE4SS from
    [its releases page](https://github.com/UE4SS-RE/RE-UE4SS/releases) (the ordinary
@@ -62,9 +84,10 @@ Two things get installed: **UE4SS** (the Lua mod loader) and **the mod** itself.
 4. Start the game once and close it. If UE4SS is in place it creates
    `Atlas\Binaries\Win64\ue4ss\UE4SS.log`.
 
-### 2. The mod
+#### 2. The mod
 
-1. Download this repository: **Code → Download ZIP**, then unpack it.
+1. Download `AtlasCoop-<version>-mod-only.zip` from [Releases](../../releases/latest), then
+   unpack it.
 2. Copy the `AtlasCoop` folder (the one that contains `Scripts\main.lua`) into
    `<game>\Atlas\Binaries\Win64\ue4ss\Mods\`.
 3. Open `<game>\Atlas\Binaries\Win64\ue4ss\Mods\mods.txt` in a text editor and add this line
@@ -178,14 +201,19 @@ If you like the mod and want to say thanks:
 
 **Установка.**
 
+Быстрый способ: скачайте `AtlasCoop-<версия>-with-UE4SS.zip` из
+[релизов](../../releases/latest), распакуйте в `<игра>\Atlas\Binaries\Win64\` — рядом с
+`Atlas-Win64-Shipping.exe` — и запустите игру: UE4SS и мод уже на месте, кооп включён. Ниже —
+ручная установка, если нужна она.
+
 1. Скачайте **experimental**-сборку UE4SS со
    [страницы релизов](https://github.com/UE4SS-RE/RE-UE4SS/releases) (обычный zip,
    не `zDEV`). Стабильная 3.0.1 не подходит.
 2. Скопируйте из архива `dwmapi.dll`, `UE4SS.dll` и папку `ue4ss` в
    `<игра>\Atlas\Binaries\Win64\` — туда, где лежит `Atlas-Win64-Shipping.exe`.
 3. Запустите игру один раз и закройте: если появился `ue4ss\UE4SS.log`, загрузчик встал.
-4. Скачайте этот репозиторий (Code → Download ZIP) и скопируйте папку `AtlasCoop` в
-   `<игра>\Atlas\Binaries\Win64\ue4ss\Mods\`.
+4. Скачайте `AtlasCoop-<версия>-mod-only.zip` из [релизов](../../releases/latest) и скопируйте
+   папку `AtlasCoop` в `<игра>\Atlas\Binaries\Win64\ue4ss\Mods\`.
 5. В `...\ue4ss\Mods\mods.txt` добавьте строку `AtlasCoop : 1`.
 6. Запустите игру: в главном меню появится строка «Совместная игра: включена», кооп уже
    включён.
