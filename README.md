@@ -1,5 +1,8 @@
 # Little Nightmares Coop — split-screen co-op for Little Nightmares (2017)
 
+> На создание второй части: [donationalerts.com/r/woxi](https://www.donationalerts.com/r/woxi)
+> Towards the second part: [donationalerts.com/r/woxi](https://www.donationalerts.com/r/woxi)
+
 Same-PC couch co-op for **Little Nightmares Enhanced Edition**: two local players, split
 screen, two gamepads, no networking involved.
 
